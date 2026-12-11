@@ -19,9 +19,36 @@
     <div class="container">
         <h2 id="width">Width: <span></span></h2>
         <h2 id="height">Height: <span></span></h2>
+        <label for="breed">Raza del gato</label>
+
+        <select id="breed">
+            <option value="">Cualquier raza</option>
+            <option value="abys">Abisinio</option>
+            <option value="beng">Bengalí</option>
+            <option value="siam">Siamés</option>
+            <option value="pers">Persa</option>
+        </select>
     </div>
+
     <script>
-        // Suerte !
+        const catImage = document.querySelector("#cat-image");
+        const button = document.querySelector("#get-cat");
+        const breedSelect = document.querySelector("#breed");
+        const widthPanel = document.querySelector("#width span");
+        const heightPanel = document.querySelector("#height span");
+
+        button.addEventListener("click", async function () {
+            let url = `https://api.thecatapi.com/v1/images/search?limit=1&breed_ids=${breedSelect.value}`;
+
+
+            const response = await fetch(url);
+            const data = await response.json();
+            const cat = data[0];
+
+            widthPanel.textContent = cat.width;
+            heightPanel.textContent = cat.height;
+            catImage.src = cat.url;
+        });
     </script>
 </body>
 
